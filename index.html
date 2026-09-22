@@ -31,7 +31,6 @@
       --nav-h:      64px;
     }
 
-```
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0; padding: 0;
@@ -281,17 +280,6 @@ input[type="date"], input[type="time"] { color: var(--text); }
 .add-form-title { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: .6px; text-transform: uppercase; margin-bottom: 11px; }
 .add-btn-row { display: flex; gap: 8px; margin-top: 11px; }
 
-/* ── TYPE TOGGLE ── */
-.type-toggle { display: flex; gap: 6px; margin-bottom: 14px; }
-.type-btn {
-  flex: 1; padding: 10px 6px; border-radius: 50px;
-  font-family: inherit; font-size: 13px; font-weight: 600;
-  border: none; cursor: pointer;
-  background: var(--surface2); color: var(--text-muted);
-  transition: all .12s;
-}
-.type-btn.active { background: var(--accent-dim); color: var(--accent); }
-
 /* ── DETAIL ── */
 .detail-date  { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
 .detail-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; letter-spacing: .5px; line-height: 1; margin-bottom: 18px; }
@@ -395,12 +383,12 @@ canvas { display: block; width: 100%; }
 }
 .banner-dismiss {
   background: none; border: none; font-size: 12px;
-  color: var(--text-faint); cursor: pointer;
+  color: var(--text-muted); cursor: pointer;
   font-family: inherit; text-align: center;
 }
 
 /* ── OVERFLOW MENU ── */
-.overflow-wrap { position: relative; }
+.overflow-wrap { position: relative; display: flex; }
 .overflow-menu {
   display: none; position: absolute;
   bottom: calc(100% + 10px); right: 0;
@@ -452,8 +440,82 @@ canvas { display: block; width: 100%; }
   padding: 22px 20px;
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
   border-top: 1px solid var(--border);
+  max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
 }
 .edit-sheet-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+
+/* ── CATEGORY PICKER ── */
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+.cat-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.cat-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 2px 9px; border-radius: var(--r-sm);
+  background: var(--surface2); border: 1px solid transparent;
+  font-family: inherit; font-size: 11px; font-weight: 600; color: var(--text-muted);
+  cursor: pointer; transition: all .12s;
+}
+.cat-tile .cat-ico { font-size: 19px; line-height: 1; }
+.cat-tile.active { background: var(--accent-dim); border-color: rgba(212,245,60,0.35); color: var(--accent); }
+
+/* ── QUICK PICK ── */
+.pick-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;
+}
+.pick-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pick-chip {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 50px;
+  padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text); cursor: pointer;
+}
+.pick-chip.on-bench { color: var(--text-muted); }
+.pick-chip.on-bench::after { content: ' ✓'; color: var(--accent); }
+.pick-chip.active { background: var(--accent); border-color: var(--accent); color: #0c0c0e; }
+.pick-chip.active::after { color: #0c0c0e; }
+
+/* ── BENCH GROUPS ── */
+.group-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 2px 8px; cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+  font-size: 14px; font-weight: 600;
+}
+.group-head .g-count { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.group-head .g-caret { margin-left: auto; font-size: 12px; color: var(--text-muted); transition: transform .15s; }
+.group-head.collapsed .g-caret { transform: rotate(-90deg); }
+
+/* ── ROUTINES ── */
+.label-link {
+  background: none; border: none; cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: var(--accent); padding: 2px 0 2px 14px;
+}
+.routine-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.routine-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  min-width: 104px; padding: 11px 14px; border-radius: var(--r-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  font-family: inherit; color: var(--text); text-align: left; cursor: pointer;
+}
+.routine-chip .r-name { font-size: 14px; font-weight: 600; }
+.routine-chip .r-meta { font-size: 11px; color: var(--text-muted); }
+.routine-chip.active { background: var(--accent-dim); border-color: rgba(212,245,60,0.45); }
+.routine-chip.active .r-name { color: var(--accent); }
+.rm-row { display: flex; align-items: center; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.rm-row:last-child { border-bottom: none; }
+.rm-body { flex: 1; min-width: 0; }
+.rm-name { font-size: 15px; font-weight: 600; }
+.rm-items { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+.sheet-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── CLOUD BACKUP ── */
+.settings-row-text .s-sub.warn { color: var(--red); }
+.cloud-status { font-size: 15px; font-weight: 600; }
+.sheet-link {
+  display: block; margin: 14px auto 0; background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-muted);
+}
+.sheet-link.red { color: var(--red); }
 
 #import-input { display: none; }
 
@@ -469,7 +531,6 @@ canvas { display: block; width: 100%; }
   white-space: nowrap; z-index: 999;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-```
 
   </style>
 </head>
@@ -485,14 +546,25 @@ canvas { display: block; width: 100%; }
       <div class="header-sub" id="home-subtitle">Your sessions</div>
     </div>
   </div>
+  <div id="resume-banner" class="backup-banner">
+    <div class="banner-icon">⏱</div>
+    <div class="banner-body">
+      <div class="banner-title" id="resume-title">Workout in progress</div>
+      <div class="banner-sub" id="resume-sub"></div>
+    </div>
+    <div class="banner-actions">
+      <button class="banner-btn" onclick="resumeDraft()">Resume</button>
+      <button class="banner-dismiss" onclick="confirmDiscardDraft()">Discard</button>
+    </div>
+  </div>
   <div id="backup-banner" class="backup-banner">
     <div class="banner-icon">🔔</div>
     <div class="banner-body">
-      <div class="banner-title">Weekly backup due</div>
+      <div class="banner-title" id="banner-title">Weekly backup due</div>
       <div class="banner-sub" id="banner-sub">Save your data to a file.</div>
     </div>
     <div class="banner-actions">
-      <button class="banner-btn" onclick="exportBackupFromBanner()">Back up now</button>
+      <button class="banner-btn" id="banner-btn" onclick="onBackupBanner()">Back up now</button>
       <button class="banner-dismiss" onclick="dismissBanner()">Later</button>
     </div>
   </div>
@@ -511,21 +583,22 @@ canvas { display: block; width: 100%; }
   </div>
   <div class="scroll-body" id="staging-scroll">
     <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.4px;margin-bottom:2px">Plan Workout</div>
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Tap to edit · use ＋/✕ to move in or out</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Pick a routine or use ＋/✕ · tap an item to edit</div>
 
-```
-<div class="section-label">In <span class="section-count" id="in-count"></span></div>
+<div class="section-label"><span>Routines</span><span id="routine-actions"></span></div>
+<div id="routine-list"></div>
+
+<div class="section-label"><span>In <span class="section-count" id="in-count"></span></span><span id="in-actions"></span></div>
 <div id="in-list"></div>
 
-<div class="section-label">Bench <span class="section-count" id="bench-count"></span></div>
+<div class="section-label"><span>Bench <span class="section-count" id="bench-count"></span></span></div>
 <div id="bench-list"></div>
 
 <div class="bottom-spacer"></div>
-```
 
   </div>
   <div class="action-bar">
-    <button class="btn btn-accent" style="flex:1" id="start-workout-btn" onclick="startWorkoutFromStaging()">Start Workout →</button>
+    <button class="btn btn-accent" style="flex:1" id="start-workout-btn" onclick="withDraftCheck('startWorkoutFromStaging')">Start Workout →</button>
   </div>
 </div>
 
@@ -534,12 +607,12 @@ canvas { display: block; width: 100%; }
 <div class="view" id="view-log">
   <div class="safe-top"></div>
   <div class="header">
-    <button class="btn btn-ghost" onclick="cancelLog()">← Back</button>
+    <button class="btn btn-ghost" onclick="leaveLog()">← Back</button>
+    <button class="btn btn-ga" onclick="openAddForm('workout')">＋ Add</button>
   </div>
   <div class="scroll-body">
-    <input class="name-input" id="log-name" type="text" placeholder="Workout Name…" maxlength="40" />
+    <input class="name-input" id="log-name" type="text" placeholder="Workout Name…" maxlength="40" oninput="onLogNameInput()" />
 
-```
 <div class="date-row" onclick="toggleDateEditor()">
   <div class="date-row-text" id="date-row-display">Loading…</div>
   <div class="date-row-icon">✎ Change date</div>
@@ -564,11 +637,10 @@ canvas { display: block; width: 100%; }
 
 <div id="checklist-items"></div>
 <div class="bottom-spacer"></div>
-```
 
   </div>
   <div class="action-bar">
-    <button class="btn btn-danger" onclick="cancelLog()">Discard</button>
+    <button class="btn btn-danger" onclick="confirmDiscardLog()">Discard</button>
     <button class="btn btn-accent" style="flex:2" onclick="saveWorkout()">Save Workout ✓</button>
   </div>
 </div>
@@ -593,11 +665,12 @@ canvas { display: block; width: 100%; }
   </div>
   <div class="action-bar">
     <button class="btn btn-ghost" style="flex:1" onclick="showTab('home')">← Back</button>
-    <button class="btn btn-accent" style="flex:2" onclick="editWorkout()">✏️ Edit</button>
+    <button class="btn btn-accent" style="flex:2" onclick="withDraftCheck('editWorkout')">✏️ Edit</button>
     <div class="overflow-wrap">
       <button class="btn btn-ghost" onclick="toggleOverflow()" style="width:46px;padding:0;">⋯</button>
       <div class="overflow-menu" id="overflow-menu">
         <button class="overflow-item" onclick="repeatWorkout(); closeOverflow()">🔁 Repeat workout</button>
+        <button class="overflow-item" onclick="saveWorkoutAsRoutine(); closeOverflow()">⭐ Save as routine</button>
         <button class="overflow-item" onclick="copyWorkout(); closeOverflow()">📋 Copy text</button>
         <button class="overflow-item red" onclick="closeOverflow(); confirmDelete()">🗑 Delete</button>
       </div>
@@ -653,7 +726,19 @@ canvas { display: block; width: 100%; }
     </div>
   </div>
   <div class="scroll-body">
-    <div class="section-label">Backup</div>
+    <div class="section-label">Cloud Backup</div>
+    <div class="settings-row" onclick="openCloudSheet()">
+      <div class="settings-row-left">
+        <div class="settings-icon si-blue">☁️</div>
+        <div class="settings-row-text">
+          <div class="s-title">Cloud Backup</div>
+          <div class="s-sub" id="cloud-status">Off</div>
+        </div>
+      </div>
+      <div class="settings-arrow">›</div>
+    </div>
+
+    <div class="section-label">Backup File</div>
     <div class="settings-row" onclick="exportBackup()">
       <div class="settings-row-left">
         <div class="settings-icon si-green">⬇️</div>
@@ -676,7 +761,6 @@ canvas { display: block; width: 100%; }
     </div>
     <input type="file" id="import-input" accept=".json" onchange="importBackup(event)" />
 
-```
 <div class="section-label">Danger Zone</div>
 <div class="settings-row" onclick="confirmClearAll()">
   <div class="settings-row-left">
@@ -691,11 +775,10 @@ canvas { display: block; width: 100%; }
 <div class="divider"></div>
 <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-size:13px;color:var(--text-muted);line-height:1.7">
   <strong style="color:var(--text)">💡 About your data</strong><br><br>
-  Workouts are stored locally on this device. <strong style="color:var(--accent)">Export a backup regularly</strong> and save it to iCloud Drive or email it to yourself.
+  Workouts are stored on this device. Turn on <strong style="color:var(--accent)">Cloud Backup</strong> to copy them to your Cloudflare account after every change, or export a file now and then and keep it in iCloud Drive.
 </div>
-<div class="version-tag">GymLog v3.0 · Made for iPhone</div>
+<div class="version-tag">GymLog v3.3 · Made for iPhone</div>
 <div class="bottom-spacer"></div>
-```
 
   </div>
 </div>
@@ -728,15 +811,16 @@ canvas { display: block; width: 100%; }
 
 <div class="edit-overlay" id="add-overlay" onclick="closeAddForm()">
   <div class="edit-sheet" onclick="event.stopPropagation()">
-    <div class="edit-sheet-title">Add to Bench</div>
-    <div class="type-toggle">
-      <button class="type-btn active" id="add-type-ex" onclick="setAddType('exercise')">🏋️ Exercise</button>
-      <button class="type-btn" id="add-type-ca" onclick="setAddType('cardio')">🏃 Cardio</button>
+    <div class="edit-sheet-title" id="add-sheet-title">Add to Bench</div>
+    <div class="cat-grid" id="add-cat-grid"></div>
+    <div id="add-pick-section">
+      <div class="pick-label" id="add-pick-label"></div>
+      <div class="pick-wrap" id="add-pick"></div>
     </div>
+    <label class="field" style="margin-bottom:8px"><span id="add-name-label">Exercise Name</span>
+      <input type="text" id="add-name" oninput="renderAddPicks()" autocomplete="off" autocorrect="off" autocapitalize="words" />
+    </label>
     <div id="add-fields-ex">
-      <label class="field" style="margin-bottom:8px">Exercise Name
-        <input type="text" id="add-name" placeholder="e.g. Bicep Curl" autocomplete="off" autocorrect="off" />
-      </label>
       <div class="input-row cols-3">
         <label class="field">Weight (lbs)<input type="number" id="add-weight" inputmode="decimal" placeholder="45" min="0" /></label>
         <label class="field">Sets<input type="number" id="add-sets" inputmode="numeric" placeholder="3" min="1" max="99" /></label>
@@ -744,20 +828,11 @@ canvas { display: block; width: 100%; }
       </div>
     </div>
     <div id="add-fields-ca" style="display:none">
-      <div class="input-row cols-2">
-        <label class="field">Type
-          <select id="add-ctype">
-            <option>Running</option><option>Walking</option><option>Cycling</option>
-            <option>Rowing</option><option>Elliptical</option><option>Stairmaster</option>
-            <option>Jump Rope</option><option>Swimming</option><option>HIIT</option><option>Other</option>
-          </select>
-        </label>
-        <label class="field">Duration (min)<input type="number" id="add-cmins" inputmode="decimal" placeholder="30" min="1" /></label>
-      </div>
+      <label class="field">Duration (min)<input type="number" id="add-cmins" inputmode="decimal" placeholder="30" min="1" /></label>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px">
       <button class="btn btn-ghost" style="flex:1" onclick="closeAddForm()">Cancel</button>
-      <button class="btn btn-accent" style="flex:2" onclick="submitAdd()">Add to Bench ＋</button>
+      <button class="btn btn-accent" style="flex:2" id="add-submit" onclick="submitAdd()">Add to Bench ＋</button>
     </div>
   </div>
 </div>
@@ -775,7 +850,20 @@ canvas { display: block; width: 100%; }
   </div>
 </div>
 
+<!-- ═══ ROUTINES (bottom sheet: save / rename / manage) ═══ -->
+
+<div class="edit-overlay" id="routine-overlay" onclick="closeRoutineSheet()">
+  <div class="edit-sheet" id="routine-sheet" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- ═══ CLOUD BACKUP (bottom sheet: connect / status / restore) ═══ -->
+
+<div class="edit-overlay" id="cloud-overlay" onclick="closeCloudSheet()">
+  <div class="edit-sheet" id="cloud-sheet" onclick="event.stopPropagation()"></div>
+</div>
+
 <div id="toast"></div>
+<datalist id="cardio-types"></datalist>
 
 <script>
 // ─────────────────────────────────────────
@@ -788,12 +876,15 @@ function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; }
   catch(e) { return []; }
 }
-function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); markDirty(); }
 function loadBench() {
-  try { return JSON.parse(localStorage.getItem(BENCH_KEY)) || []; }
-  catch(e) { return []; }
+  var b;
+  try { b = JSON.parse(localStorage.getItem(BENCH_KEY)) || []; }
+  catch(e) { b = []; }
+  b.forEach(function(x) { x.category = catOf(x); });
+  return b;
 }
-function saveBench(d) { localStorage.setItem(BENCH_KEY, JSON.stringify(d)); }
+function saveBench(d) { localStorage.setItem(BENCH_KEY, JSON.stringify(d)); markDirty(); }
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -821,13 +912,79 @@ function toLocalTimeStr(iso) {
   return pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
 
+// ─────────────────────────────────────────
+// CATEGORIES
+// ─────────────────────────────────────────
+var CATEGORIES = [
+  { id: 'cardio',     label: 'Cardio',     icon: '🏃' },
+  { id: 'barbell',    label: 'Barbell',    icon: '🏋️' },
+  { id: 'dumbbell',   label: 'Dumbbell',   icon: '💪' },
+  { id: 'machine',    label: 'Machine',    icon: '⚙️' },
+  { id: 'cable',      label: 'Cable',      icon: '🔗' },
+  { id: 'bodyweight', label: 'Bodyweight', icon: '🤸' },
+  { id: 'other',      label: 'Other',      icon: '🧰' }
+];
+var STRENGTH_CATS = CATEGORIES.filter(function(c) { return c.id !== 'cardio'; });
+var CAT_BY_ID = {};
+CATEGORIES.forEach(function(c) { CAT_BY_ID[c.id] = c; });
+
+// Quick picks for the Add sheet. Names stay distinct across categories so
+// Progress never merges e.g. barbell and dumbbell bench press.
+var LIBRARY = {
+  cardio:     ['Running','Walking','Incline Walk','Cycling','Rowing','Elliptical','Stairmaster','Jump Rope','Swimming','HIIT'],
+  barbell:    ['Bench Press','Squat','Deadlift','Overhead Press','Barbell Row','Romanian Deadlift','Incline Bench Press','Front Squat','Hip Thrust','Barbell Curl'],
+  dumbbell:   ['DB Bench Press','DB Incline Press','DB Shoulder Press','DB Row','Bicep Curl','Hammer Curl','Lateral Raise','DB Fly','Goblet Squat','DB Lunge','DB RDL','Tricep Kickback','DB Shrug'],
+  machine:    ['Leg Press','Leg Extension','Leg Curl','Chest Press','Machine Shoulder Press','Machine Row','Pec Deck','Hack Squat','Smith Machine Squat','Calf Raise','Hip Abduction','Hip Adduction','Assisted Pull-up'],
+  cable:      ['Lat Pulldown','Seated Cable Row','Tricep Pushdown','Cable Fly','Face Pull','Cable Curl','Cable Lateral Raise','Cable Crunch','Straight-Arm Pulldown'],
+  bodyweight: ['Push-up','Pull-up','Chin-up','Dips','Plank','Sit-up','Hanging Leg Raise','Burpee','Air Squat','Walking Lunge'],
+  other:      ['Kettlebell Swing',"Farmer's Walk",'Medicine Ball Slam','Band Pull-Apart','Sled Push']
+};
+
+// Best guess for items saved before categories existed; tap an item to correct it.
+function inferCategory(name) {
+  var n = String(name || '').toLowerCase().trim();
+  for (var c in LIBRARY) {
+    for (var i = 0; i < LIBRARY[c].length; i++) {
+      if (LIBRARY[c][i].toLowerCase() === n) return c;
+    }
+  }
+  if (/\b(db|dumb?bells?)\b/.test(n)) return 'dumbbell';
+  if (/\b(barbell|bb|ez[ -]?bar)\b/.test(n)) return 'barbell';
+  if (/\bcable\b/.test(n)) return 'cable';
+  if (/\b(machine|smith)\b/.test(n)) return 'machine';
+  if (/\b(kettlebell|kb|bands?|sled|farmers?|landmine|medicine ball)\b/.test(n)) return 'other';
+  if (/\b(leg press|leg extension|leg curl|hack squat|pec deck|chest press|calf raises?|abduction|adduction|assisted)\b/.test(n)) return 'machine';
+  if (/\b(pulldown|pushdown|face pull|crossover|seated row)\b/.test(n)) return 'cable';
+  if (/\b(push ?-?ups?|pull ?-?ups?|chin ?-?ups?|dips?|plank|sit ?-?ups?|crunch(es)?|burpees?|lunges?|leg raises?|bodyweight)\b/.test(n)) return 'bodyweight';
+  if (/\b(squat|deadlift|bench|overhead press|ohp|clean|snatch|hip thrust|good morning)\b/.test(n)) return 'barbell';
+  if (/\b(curls?|raises?|fly|flyes?|shrugs?|kickbacks?)\b/.test(n)) return 'dumbbell';
+  return 'other';
+}
+
+// Works on bench items and on saved workout exercises.
+function catOf(x) {
+  if (x.category && CAT_BY_ID[x.category]) return x.category;
+  return x.type === 'cardio' ? 'cardio' : inferCategory(x.name);
+}
+
+function catTilesHtml(cats, selected, fn) {
+  return cats.map(function(c) {
+    return '<button class="cat-tile' + (c.id === selected ? ' active' : '') + '" onclick="' + fn + '(\'' + c.id + '\')">' +
+      '<span class="cat-ico">' + c.icon + '</span>' + c.label + '</button>';
+  }).join('');
+}
+
 var workouts = load();
 var currentWorkout = null;
 var viewingId = null;
 var isEditing = false;
 var currentExercise = null;
 var currentMetric = 'weight';
-var addType = 'exercise';
+var addCat = 'barbell';
+var addMode = 'bench';
+var addPickNames = [];
+var editCat = null;
+var lastLoadedRoutineId = null;
 var editingBenchId = null;
 var editCtx = 'staging';
 var editCLType = '';
@@ -847,6 +1004,7 @@ function showTab(tab) {
   });
   if (tab === 'home') renderHome();
   if (tab === 'progress') renderProgress();
+  if (tab === 'settings') renderCloudStatus();
 }
 
 function showView(name) {
@@ -864,6 +1022,7 @@ function showView(name) {
 function renderHome() {
   workouts = load();
   checkBackupReminder();
+  renderResumeBanner();
   var el = document.getElementById('home-list');
   var sub = document.getElementById('home-subtitle');
   sub.textContent = workouts.length
@@ -913,11 +1072,16 @@ function closeStaging() { showTab('home'); }
 
 function renderStaging() {
   var bench = loadBench();
-  var inItems = bench.filter(function(x) { return x.zone === 'in'; });
+  var inItems = inItemsOf(bench);
   var benchItems = bench.filter(function(x) { return x.zone !== 'in'; });
 
+  renderRoutineList(inItems);
   document.getElementById('in-count').textContent = inItems.length ? '· ' + inItems.length : '';
   document.getElementById('bench-count').textContent = benchItems.length ? '· ' + benchItems.length : '';
+  document.getElementById('in-actions').innerHTML = inItems.length
+    ? '<button class="label-link" onclick="clearPlan()">Clear</button>' +
+      '<button class="label-link" onclick="saveInAsRoutine()">Save as routine</button>'
+    : '';
 
   var inEl = document.getElementById('in-list');
   if (!inItems.length) {
@@ -930,7 +1094,19 @@ function renderStaging() {
   if (!benchItems.length) {
     benchEl.innerHTML = '<div class="no-items">Tap ＋ New to add exercises</div>';
   } else {
-    benchEl.innerHTML = benchItems.map(function(item) { return renderStageCard(item, false); }).join('');
+    var collapsed = loadCollapsed();
+    benchEl.innerHTML = CATEGORIES.map(function(c) {
+      var items = benchItems.filter(function(x) { return x.category === c.id; });
+      if (!items.length) return '';
+      items.sort(function(a, b) { return a.name.localeCompare(b.name); });
+      var shut = !!collapsed[c.id];
+      return '<div class="group-head' + (shut ? ' collapsed' : '') + '" onclick="toggleGroup(\'' + c.id + '\')">' +
+          '<span>' + c.icon + '</span><span>' + c.label + '</span>' +
+          '<span class="g-count">' + items.length + '</span>' +
+          '<span class="g-caret">▾</span>' +
+        '</div>' +
+        (shut ? '' : items.map(function(item) { return renderStageCard(item, false); }).join(''));
+    }).join('');
   }
 
   var btn = document.getElementById('start-workout-btn');
@@ -943,8 +1119,26 @@ function renderStaging() {
   }
 }
 
+var COLLAPSE_KEY = 'gymlog_collapsed';
+
+function loadCollapsed() {
+  try { return JSON.parse(localStorage.getItem(COLLAPSE_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+
+function setCollapsed(cat, shut) {
+  var c = loadCollapsed();
+  if (shut) c[cat] = true; else delete c[cat];
+  localStorage.setItem(COLLAPSE_KEY, JSON.stringify(c));
+}
+
+function toggleGroup(cat) {
+  setCollapsed(cat, !loadCollapsed()[cat]);
+  renderStaging();
+}
+
 function renderStageCard(item, isIn) {
-  var icon = item.type === 'cardio' ? '🏃' : '🏋️';
+  var icon = CAT_BY_ID[item.category].icon;
   var iconCls = item.type === 'cardio' ? 'ca' : 'ex';
   var meta;
   if (item.type === 'cardio') {
@@ -966,18 +1160,44 @@ function renderStageCard(item, isIn) {
   '</div>';
 }
 
+// In items are listed (and become the workout) in the order they went In.
+var lastInAt = 0;
+function nextInAt() {
+  lastInAt = Math.max(Date.now(), lastInAt + 1);
+  return lastInAt;
+}
+
+function setZone(item, zone) {
+  item.zone = zone;
+  if (zone === 'in') item.inAt = nextInAt();
+  else delete item.inAt;
+}
+
+function inItemsOf(bench) {
+  return bench.filter(function(x) { return x.zone === 'in'; })
+    .sort(function(a, b) { return (a.inAt || 0) - (b.inAt || 0); });
+}
+
 function toggleZone(id) {
   var bench = loadBench();
   var item = bench.find(function(x) { return x.id === id; });
   if (!item) return;
-  item.zone = item.zone === 'in' ? 'bench' : 'in';
+  setZone(item, item.zone === 'in' ? 'bench' : 'in');
   saveBench(bench);
   renderStaging();
 }
 
-function startWorkoutFromStaging() {
+function clearPlan() {
   var bench = loadBench();
-  var inItems = bench.filter(function(x) { return x.zone === 'in'; });
+  bench.forEach(function(b) { setZone(b, 'bench'); });
+  saveBench(bench);
+  lastLoadedRoutineId = null;
+  renderStaging();
+}
+
+function startWorkoutFromStaging() {
+  closeModal();
+  var inItems = inItemsOf(loadBench());
   if (!inItems.length) { showToast('Move items In first'); return; }
 
   isEditing = false;
@@ -987,13 +1207,14 @@ function startWorkoutFromStaging() {
     if (x.type === 'cardio') {
       cardio.push({ type: x.name, minutes: x.minutes, done: false });
     } else {
-      exercises.push({ name: x.name, weight: x.weight || null, sets: x.sets, reps: x.reps, done: false });
+      exercises.push({ name: x.name, category: x.category, weight: x.weight || null, sets: x.sets, reps: x.reps, done: false });
     }
   });
   currentWorkout = {
     id: uid(), timestamp: new Date().toISOString(),
     name: '', cardio: cardio, exercises: exercises
   };
+  saveDraft();
   renderLogView();
   showView('log');
 }
@@ -1001,54 +1222,154 @@ function startWorkoutFromStaging() {
 // ─────────────────────────────────────────
 // ADD FORM
 // ─────────────────────────────────────────
-function openAddForm() {
-  addType = 'exercise';
-  document.getElementById('add-type-ex').classList.add('active');
-  document.getElementById('add-type-ca').classList.remove('active');
-  document.getElementById('add-fields-ex').style.display = '';
-  document.getElementById('add-fields-ca').style.display = 'none';
-  document.getElementById('add-name').value = '';
-  document.getElementById('add-weight').value = '';
-  document.getElementById('add-sets').value = '';
-  document.getElementById('add-reps').value = '';
-  document.getElementById('add-cmins').value = '';
+var LAST_CAT_KEY = 'gymlog_last_cat';
+
+// mode 'bench' adds to the bench from Plan; 'workout' adds to the workout in progress.
+function openAddForm(mode) {
+  addMode = mode === 'workout' ? 'workout' : 'bench';
+  var toWorkout = addMode === 'workout';
+  document.getElementById('add-sheet-title').textContent = toWorkout ? 'Add to Workout' : 'Add to Bench';
+  document.getElementById('add-submit').textContent = toWorkout ? 'Add to Workout ＋' : 'Add to Bench ＋';
+  ['add-name', 'add-weight', 'add-sets', 'add-reps', 'add-cmins'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+  addPickNames = [];
+  var last = localStorage.getItem(LAST_CAT_KEY);
+  setAddCategory(CAT_BY_ID[last] ? last : 'barbell');
   document.getElementById('add-overlay').classList.add('show');
-  setTimeout(function() {
-    if (addType === 'exercise') document.getElementById('add-name').focus();
-  }, 100);
 }
 
 function closeAddForm() {
   document.getElementById('add-overlay').classList.remove('show');
 }
 
-function setAddType(t) {
-  addType = t;
-  document.getElementById('add-type-ex').classList.toggle('active', t === 'exercise');
-  document.getElementById('add-type-ca').classList.toggle('active', t === 'cardio');
-  document.getElementById('add-fields-ex').style.display = t === 'exercise' ? '' : 'none';
-  document.getElementById('add-fields-ca').style.display = t === 'cardio' ? '' : 'none';
+function setAddCategory(cat) {
+  // A quick-pick from the old category no longer fits; a typed name is kept.
+  var nameEl = document.getElementById('add-name');
+  if (addPickNames.indexOf(nameEl.value) !== -1) { nameEl.value = ''; fillFromBench(null); }
+  addCat = cat;
+  var isCardio = cat === 'cardio';
+  document.getElementById('add-cat-grid').innerHTML = catTilesHtml(CATEGORIES, cat, 'setAddCategory');
+  document.getElementById('add-name-label').textContent = isCardio ? 'Cardio Type' : 'Exercise Name';
+  nameEl.placeholder = isCardio ? 'e.g. Running' : 'Pick above or type your own';
+  document.getElementById('add-weight').placeholder = cat === 'bodyweight' ? 'BW' : '45';
+  document.getElementById('add-fields-ex').style.display = isCardio ? 'none' : '';
+  document.getElementById('add-fields-ca').style.display = isCardio ? '' : 'none';
+  renderAddPicks();
+}
+
+function findBenchItem(bench, name, isCardio) {
+  var key = String(name).toLowerCase();
+  return bench.find(function(b) { return (b.type === 'cardio') === isCardio && b.name.toLowerCase() === key; });
+}
+
+function renderAddPicks() {
+  var bench = loadBench();
+  var onBench = {};
+  bench.forEach(function(b) { onBench[b.name.toLowerCase()] = true; });
+  var library = LIBRARY[addCat] || [];
+  if (addMode === 'workout') {
+    // Your own exercises first (they carry last time's numbers), minus what's already in this workout.
+    var inWorkout = {};
+    currentWorkout.exercises.forEach(function(e) { inWorkout[e.name.toLowerCase()] = true; });
+    currentWorkout.cardio.forEach(function(c) { inWorkout[c.type.toLowerCase()] = true; });
+    var mine = bench.filter(function(b) { return b.category === addCat; })
+      .map(function(b) { return b.name; })
+      .sort(function(a, b) { return a.localeCompare(b); });
+    addPickNames = mine.concat(library.filter(function(n) { return !onBench[n.toLowerCase()]; }))
+      .filter(function(n) { return !inWorkout[n.toLowerCase()]; });
+  } else {
+    addPickNames = library.slice();
+  }
+  document.getElementById('add-pick-section').style.display = addPickNames.length ? '' : 'none';
+  if (!addPickNames.length) return;
+  var typed = document.getElementById('add-name').value.trim().toLowerCase();
+  document.getElementById('add-pick-label').textContent = 'Quick pick · ' + CAT_BY_ID[addCat].label;
+  document.getElementById('add-pick').innerHTML = addPickNames.map(function(n, i) {
+    var key = n.toLowerCase();
+    var benched = addMode === 'bench' && onBench[key];
+    var cls = 'pick-chip' + (benched ? ' on-bench' : '') + (key === typed ? ' active' : '');
+    return '<button class="' + cls + '" onclick="pickLibrary(' + i + ')">' + esc(n) + '</button>';
+  }).join('');
+}
+
+function pickLibrary(i) {
+  var nameEl = document.getElementById('add-name');
+  var n = addPickNames[i];
+  var picking = nameEl.value !== n;
+  nameEl.value = picking ? n : '';
+  fillFromBench(picking ? n : null);
+  renderAddPicks();
+}
+
+// Pre-fills the numbers from the bench copy of an exercise (or clears them).
+function fillFromBench(name) {
+  var b = name ? findBenchItem(loadBench(), name, addCat === 'cardio') : null;
+  document.getElementById('add-weight').value = b && b.weight ? b.weight : '';
+  document.getElementById('add-sets').value = b && b.sets ? b.sets : '';
+  document.getElementById('add-reps').value = b && b.reps ? b.reps : '';
+  document.getElementById('add-cmins').value = b && b.minutes ? b.minutes : '';
 }
 
 function submitAdd() {
   var bench = loadBench();
-  if (addType === 'exercise') {
-    var name = document.getElementById('add-name').value.trim();
-    var weight = document.getElementById('add-weight').value.trim();
-    var sets = parseInt(document.getElementById('add-sets').value, 10) || 3;
-    var reps = parseInt(document.getElementById('add-reps').value, 10) || 10;
-    if (!name) { showToast('Enter exercise name'); return; }
-    bench.push({ id: uid(), type: 'exercise', name: name, weight: weight || null, sets: sets, reps: reps, zone: 'bench' });
-  } else {
-    var ctype = document.getElementById('add-ctype').value;
+  var isCardio = addCat === 'cardio';
+  var name = document.getElementById('add-name').value.trim();
+  if (!name) { showToast(isCardio ? 'Pick or enter a cardio type' : 'Pick or enter an exercise'); return; }
+  // Re-adding something already on the bench updates it instead of duplicating it.
+  var match = findBenchItem(bench, name, isCardio);
+  if (addMode === 'workout') { addToCurrentWorkout(bench, name, isCardio, match); return; }
+  if (isCardio) {
     var mins = parseInt(document.getElementById('add-cmins').value, 10);
-    if (!mins || mins < 1) { showToast('Enter duration'); return; }
-    bench.push({ id: uid(), type: 'cardio', name: ctype, minutes: mins, zone: 'bench' });
+    if (match) {
+      if (mins > 0) match.minutes = mins;
+    } else {
+      if (!mins || mins < 1) { showToast('Enter duration'); return; }
+      bench.push({ id: uid(), type: 'cardio', category: 'cardio', name: name, minutes: mins, zone: 'bench' });
+    }
+  } else {
+    var weight = document.getElementById('add-weight').value.trim();
+    var sets = parseInt(document.getElementById('add-sets').value, 10);
+    var reps = parseInt(document.getElementById('add-reps').value, 10);
+    if (match) {
+      match.category = addCat;
+      if (weight) match.weight = weight;
+      if (sets) match.sets = sets;
+      if (reps) match.reps = reps;
+    } else {
+      bench.push({ id: uid(), type: 'exercise', category: addCat, name: name, weight: weight || null, sets: sets || 3, reps: reps || 10, zone: 'bench' });
+    }
   }
+  localStorage.setItem(LAST_CAT_KEY, addCat);
+  setCollapsed(addCat, false);
   saveBench(bench);
   closeAddForm();
   renderStaging();
-  showToast('Added to bench');
+  showToast(match ? 'Updated ' + match.name : 'Added to bench');
+}
+
+function addToCurrentWorkout(bench, name, isCardio, match) {
+  if (isCardio) {
+    var mins = parseInt(document.getElementById('add-cmins').value, 10);
+    if (!mins || mins < 1) { showToast('Enter duration'); return; }
+    currentWorkout.cardio.push({ type: name, minutes: mins, done: false });
+    if (!match) bench.push({ id: uid(), type: 'cardio', category: 'cardio', name: name, minutes: mins, zone: 'bench' });
+  } else {
+    var cat = match ? match.category : addCat;
+    var weight = document.getElementById('add-weight').value.trim() || null;
+    var sets = parseInt(document.getElementById('add-sets').value, 10) || 3;
+    var reps = parseInt(document.getElementById('add-reps').value, 10) || 10;
+    currentWorkout.exercises.push({ name: name, category: cat, weight: weight, sets: sets, reps: reps, done: false });
+    // New exercises land on the bench too, so they're there next time.
+    if (!match) bench.push({ id: uid(), type: 'exercise', category: cat, name: name, weight: weight, sets: sets, reps: reps, zone: 'bench' });
+  }
+  if (!match) saveBench(bench);
+  localStorage.setItem(LAST_CAT_KEY, addCat);
+  saveDraft();
+  closeAddForm();
+  renderChecklist();
+  updateProgressBar();
+  showToast('Added ' + name);
 }
 
 // ─────────────────────────────────────────
@@ -1066,6 +1387,7 @@ function editBenchItem(id) {
 
   var fieldsHtml = '';
   if (item.type === 'exercise') {
+    editCat = item.category;
     fieldsHtml =
       '<label class="field" style="margin-bottom:8px">Name' +
         '<input type="text" id="ed-name" value="' + esc(item.name) + '" />' +
@@ -1074,15 +1396,16 @@ function editBenchItem(id) {
         '<label class="field">Weight (lbs)<input type="number" id="ed-weight" inputmode="decimal" value="' + (item.weight || '') + '" min="0" /></label>' +
         '<label class="field">Sets<input type="number" id="ed-sets" inputmode="numeric" value="' + (item.sets || 3) + '" min="1" /></label>' +
         '<label class="field">Reps<input type="number" id="ed-reps" inputmode="numeric" value="' + (item.reps || 10) + '" min="1" /></label>' +
+      '</div>' +
+      '<div class="pick-label" style="margin-top:14px">Category</div>' +
+      '<div class="cat-grid cols-3" id="ed-cat-grid" style="margin-bottom:0">' +
+        catTilesHtml(STRENGTH_CATS, editCat, 'setEditCat') +
       '</div>';
   } else {
-    var opts = ['Running','Walking','Cycling','Rowing','Elliptical','Stairmaster','Jump Rope','Swimming','HIIT','Other'];
-    var optHtml = opts.map(function(t) {
-      return '<option' + (t === item.name ? ' selected' : '') + '>' + t + '</option>';
-    }).join('');
+    editCat = null;
     fieldsHtml =
       '<div class="input-row cols-2">' +
-        '<label class="field">Type<select id="ed-ctype">' + optHtml + '</select></label>' +
+        '<label class="field">Type<input type="text" id="ed-ctype" list="cardio-types" value="' + esc(item.name) + '" /></label>' +
         '<label class="field">Duration (min)<input type="number" id="ed-cmins" inputmode="decimal" value="' + (item.minutes || 30) + '" min="1" /></label>' +
       '</div>';
   }
@@ -1096,6 +1419,11 @@ function editBenchItem(id) {
   document.getElementById('edit-overlay').classList.add('show');
 }
 
+function setEditCat(cat) {
+  editCat = cat;
+  document.getElementById('ed-cat-grid').innerHTML = catTilesHtml(STRENGTH_CATS, cat, 'setEditCat');
+}
+
 function saveBenchFieldsForId(id) {
   var bench = loadBench();
   var item = bench.find(function(x) { return x.id === id; });
@@ -1107,11 +1435,12 @@ function saveBenchFieldsForId(id) {
       item.weight = document.getElementById('ed-weight').value.trim() || null;
       item.sets = parseInt(document.getElementById('ed-sets').value, 10) || 3;
       item.reps = parseInt(document.getElementById('ed-reps').value, 10) || 10;
+      if (editCat) item.category = editCat;
     }
   } else {
     var ctEl = document.getElementById('ed-ctype');
     if (ctEl) {
-      item.name = ctEl.value;
+      item.name = ctEl.value.trim() || item.name;
       item.minutes = parseInt(document.getElementById('ed-cmins').value, 10) || 30;
     }
   }
@@ -1123,7 +1452,7 @@ function saveAndToggleZone(id) {
   var bench = loadBench();
   var item = bench.find(function(x) { return x.id === id; });
   if (!item) return;
-  item.zone = item.zone === 'in' ? 'bench' : 'in';
+  setZone(item, item.zone === 'in' ? 'bench' : 'in');
   saveBench(bench);
   closeEditSheet();
   renderStaging();
@@ -1158,9 +1487,107 @@ function deleteEditItem() {
 // ─────────────────────────────────────────
 // LOG VIEW (ACTIVE WORKOUT CHECKLIST)
 // ─────────────────────────────────────────
-function cancelLog() {
-  if (isEditing) { showView('detail'); }
-  else { showTab('home'); }
+// The workout in progress is saved on every change so an iOS reload or a
+// stray Back can't lose it. `open` records that the log screen was showing.
+var DRAFT_KEY = 'gymlog_draft';
+var DRAFT_REOPEN_MS = 12 * 60 * 60 * 1000;
+
+function loadDraft() {
+  try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); }
+  catch(e) { return null; }
+}
+
+function saveDraft(open) {
+  if (!currentWorkout) return;
+  localStorage.setItem(DRAFT_KEY, JSON.stringify({
+    workout: currentWorkout, isEditing: isEditing, open: open !== false, updatedAt: Date.now()
+  }));
+}
+
+function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+
+function resumeDraft() {
+  closeModal();
+  var d = loadDraft();
+  if (!d) { showTab('home'); return; }
+  currentWorkout = d.workout;
+  isEditing = !!d.isEditing;
+  if (isEditing) viewingId = currentWorkout.id;
+  saveDraft();
+  renderLogView();
+  showView('log');
+}
+
+function leaveLog() {
+  if (isEditing) { clearDraft(); showView('detail'); return; }
+  saveDraft(false);
+  showTab('home');
+}
+
+function confirmDiscardLog() {
+  if (isEditing) { leaveLog(); return; }
+  confirmDiscardDraft();
+}
+
+function confirmDiscardDraft() {
+  var d = loadDraft();
+  openModal(d && d.isEditing ? 'Discard your unsaved edit?' : 'Discard this workout?',
+    'Check-offs and changes from this session will be lost.', [
+      { label: 'Discard', cls: 'btn-danger', fn: 'discardDraft' },
+      { label: 'Keep It', cls: 'btn-ghost', fn: 'closeModal' }
+    ]);
+}
+
+function discardDraft() {
+  clearDraft();
+  currentWorkout = null;
+  closeModal();
+  showTab('home');
+}
+
+function renderResumeBanner() {
+  var d = loadDraft();
+  var el = document.getElementById('resume-banner');
+  if (!d) { el.classList.remove('show'); return; }
+  var w = d.workout;
+  var all = w.cardio.concat(w.exercises);
+  var done = all.filter(function(x) { return x.done; }).length;
+  var today = toLocalDateStr(w.timestamp) === toLocalDateStr(new Date().toISOString());
+  var when = today ? fmtTime(w.timestamp)
+    : new Date(w.timestamp).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  document.getElementById('resume-title').textContent = d.isEditing ? 'Unsaved edit' : 'Workout in progress';
+  document.getElementById('resume-sub').textContent = d.isEditing
+    ? (w.name || 'Workout') + ' · ' + fmtDate(w.timestamp)
+    : 'Started ' + when + ' · ' + done + ' of ' + all.length + ' done';
+  el.classList.add('show');
+}
+
+// Starting or editing another workout would replace the unsaved one, so ask first.
+var afterDraftDiscard = null;
+
+function withDraftCheck(fnName) {
+  var d = loadDraft();
+  if (!d) { window[fnName](); return; }
+  afterDraftDiscard = fnName;
+  openModal(d.isEditing ? 'You have an unsaved edit' : 'You have a workout in progress',
+    'Continuing will discard it.', [
+      { label: 'Resume It', cls: 'btn-accent', fn: 'resumeDraft' },
+      { label: 'Discard & Continue', cls: 'btn-danger', fn: 'discardDraftAndContinue' },
+      { label: 'Cancel', cls: 'btn-ghost', fn: 'closeModal' }
+    ]);
+}
+
+function discardDraftAndContinue() {
+  clearDraft();
+  closeModal();
+  var fn = afterDraftDiscard;
+  afterDraftDiscard = null;
+  window[fn]();
+}
+
+function onLogNameInput() {
+  currentWorkout.name = document.getElementById('log-name').value;
+  saveDraft();
 }
 
 function renderLogView() {
@@ -1191,6 +1618,7 @@ function applyDateEdit() {
   if (!d || !t) return;
   currentWorkout.timestamp = new Date(d + 'T' + t + ':00').toISOString();
   updateDateRowDisplay();
+  saveDraft();
 }
 
 function renderChecklist() {
@@ -1204,7 +1632,7 @@ function renderChecklist() {
   });
 
   if (!all.length) {
-    el.innerHTML = '<div class="no-items">No items</div>';
+    el.innerHTML = '<div class="no-items">Nothing here yet · tap ＋ Add</div>';
     return;
   }
 
@@ -1230,6 +1658,7 @@ function renderChecklist() {
 function toggleDone(type, i) {
   if (type === 'cardio') currentWorkout.cardio[i].done = !currentWorkout.cardio[i].done;
   else currentWorkout.exercises[i].done = !currentWorkout.exercises[i].done;
+  saveDraft();
   renderChecklist();
   updateProgressBar();
 }
@@ -1267,14 +1696,10 @@ function editChecklistItem(type, i) {
       '</div>';
   } else {
     var c = currentWorkout.cardio[i];
-    var opts = ['Running','Walking','Cycling','Rowing','Elliptical','Stairmaster','Jump Rope','Swimming','HIIT','Other'];
-    var optHtml = opts.map(function(t) {
-      return '<option' + (t === c.type ? ' selected' : '') + '>' + t + '</option>';
-    }).join('');
     document.getElementById('edit-sheet-title').textContent = 'Edit ' + c.type;
     document.getElementById('edit-sheet-fields').innerHTML =
       '<div class="input-row cols-2">' +
-        '<label class="field">Type<select id="ed-ctype">' + optHtml + '</select></label>' +
+        '<label class="field">Type<input type="text" id="ed-ctype" list="cardio-types" value="' + esc(c.type) + '" /></label>' +
         '<label class="field">Duration (min)<input type="number" id="ed-cmins" inputmode="decimal" value="' + c.minutes + '" min="1" /></label>' +
       '</div>';
   }
@@ -1292,9 +1717,10 @@ function applyChecklistEdit() {
     e.reps = parseInt(document.getElementById('ed-reps').value, 10) || 10;
   } else {
     var c = currentWorkout.cardio[editCLIndex];
-    c.type = document.getElementById('ed-ctype').value;
+    c.type = document.getElementById('ed-ctype').value.trim() || c.type;
     c.minutes = parseInt(document.getElementById('ed-cmins').value, 10) || 30;
   }
+  saveDraft();
   closeEditSheet();
   renderChecklist();
 }
@@ -1302,6 +1728,7 @@ function applyChecklistEdit() {
 function deleteChecklistItem() {
   if (editCLType === 'exercise') currentWorkout.exercises.splice(editCLIndex, 1);
   else currentWorkout.cardio.splice(editCLIndex, 1);
+  saveDraft();
   closeEditSheet();
   renderChecklist();
   updateProgressBar();
@@ -1333,14 +1760,16 @@ function saveWorkout() {
     workouts.push(toSave);
   }
   save(workouts);
-  updateBenchFromWorkout(toSave);
+  refreshBenchFromHistory(workoutNames(toSave));
 
   // Move "in" items back to bench
   var bench = loadBench();
   bench.forEach(function(item) {
-    if (item.zone === 'in') item.zone = 'bench';
+    if (item.zone === 'in') setZone(item, 'bench');
   });
   saveBench(bench);
+  clearDraft();
+  lastLoadedRoutineId = null;
 
   viewingId = toSave.id;
   isEditing = false;
@@ -1348,23 +1777,38 @@ function saveWorkout() {
   showView('detail');
 }
 
-function updateBenchFromWorkout(w) {
+function workoutNames(w) {
+  return (w.exercises || []).map(function(e) { return e.name; })
+    .concat((w.cardio || []).map(function(c) { return c.type; }));
+}
+
+// Bench items carry the numbers from each exercise's most recent session (by
+// date), so saving a backdated or edited old workout can't roll them back.
+// Pass names to limit the refresh; omit to refresh everything.
+function refreshBenchFromHistory(names) {
+  var only = null;
+  if (names) {
+    only = {};
+    names.forEach(function(n) { only[String(n).toLowerCase()] = true; });
+  }
+  var latestEx = {}, latestCa = {};
+  load().slice().sort(function(a, b) { return new Date(a.timestamp) - new Date(b.timestamp); })
+    .forEach(function(w) {
+      (w.exercises || []).forEach(function(e) { latestEx[e.name.toLowerCase()] = e; });
+      (w.cardio || []).forEach(function(c) { latestCa[c.type.toLowerCase()] = c; });
+    });
   var bench = loadBench();
-  (w.exercises || []).forEach(function(e) {
-    var match = bench.find(function(b) {
-      return b.type === 'exercise' && b.name.toLowerCase() === e.name.toLowerCase();
-    });
-    if (match) {
-      if (e.weight) match.weight = e.weight;
-      match.sets = e.sets;
-      match.reps = e.reps;
+  bench.forEach(function(b) {
+    var key = b.name.toLowerCase();
+    if (only && !only[key]) return;
+    if (b.type === 'cardio') {
+      if (latestCa[key]) b.minutes = latestCa[key].minutes;
+    } else if (latestEx[key]) {
+      var e = latestEx[key];
+      if (e.weight) b.weight = e.weight;
+      b.sets = e.sets;
+      b.reps = e.reps;
     }
-  });
-  (w.cardio || []).forEach(function(c) {
-    var match = bench.find(function(b) {
-      return b.type === 'cardio' && b.name.toLowerCase() === c.type.toLowerCase();
-    });
-    if (match) match.minutes = c.minutes;
   });
   saveBench(bench);
 }
@@ -1400,7 +1844,7 @@ function renderDetail() {
   if (w.exercises && w.exercises.length) {
     es.style.display = '';
     document.getElementById('detail-exercise-list').innerHTML = w.exercises.map(function(e) {
-      return '<div class="detail-row"><div class="detail-row-icon">🏋️</div>' +
+      return '<div class="detail-row"><div class="detail-row-icon">' + CAT_BY_ID[catOf(e)].icon + '</div>' +
         '<div class="detail-row-name">' + esc(e.name) + '</div>' +
         '<div class="detail-row-meta">' + e.sets + '×' + e.reps +
         (e.weight ? '<br>' + e.weight + ' lbs' : '') + '</div></div>';
@@ -1409,6 +1853,7 @@ function renderDetail() {
 }
 
 function editWorkout() {
+  closeModal();
   workouts = load();
   var w = workouts.find(function(x) { return x.id === viewingId; });
   if (!w) return;
@@ -1416,48 +1861,233 @@ function editWorkout() {
   currentWorkout = JSON.parse(JSON.stringify(w));
   currentWorkout.cardio.forEach(function(c) { if (c.done === undefined) c.done = true; });
   currentWorkout.exercises.forEach(function(e) { if (e.done === undefined) e.done = true; });
+  saveDraft();
   renderLogView();
   showView('log');
 }
 
 // ─────────────────────────────────────────
-// REPEAT → loads into staging
+// ROUTINES + REPEAT → load into the plan
 // ─────────────────────────────────────────
+// A routine is a named list of items ({type, category, name, weight, sets,
+// reps | minutes}). Loading one reuses bench entries, so the numbers you see
+// are your latest, not the ones saved with the routine.
+var ROUTINES_KEY = 'gymlog_routines';
+var routineItems = null;
+var renamingRoutineId = null;
+var armedRoutineId = null;
+
+function loadRoutines() {
+  try { return JSON.parse(localStorage.getItem(ROUTINES_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveRoutines(r) { localStorage.setItem(ROUTINES_KEY, JSON.stringify(r)); markDirty(); }
+
+function workoutToItems(w) {
+  return (w.cardio || []).map(function(c) {
+    return { type: 'cardio', category: 'cardio', name: c.type, minutes: c.minutes };
+  }).concat((w.exercises || []).map(function(e) {
+    return { type: 'exercise', category: catOf(e), name: e.name, weight: e.weight, sets: e.sets, reps: e.reps };
+  }));
+}
+
+function benchToItem(b) {
+  return b.type === 'cardio'
+    ? { type: 'cardio', category: 'cardio', name: b.name, minutes: b.minutes }
+    : { type: 'exercise', category: b.category, name: b.name, weight: b.weight, sets: b.sets, reps: b.reps };
+}
+
+// Puts exactly these items In, in this order; everything else goes back to the bench.
+function loadIntoPlan(items) {
+  var bench = loadBench();
+  bench.forEach(function(b) { setZone(b, 'bench'); });
+  items.forEach(function(it) {
+    var isCardio = it.type === 'cardio';
+    var b = findBenchItem(bench, it.name, isCardio);
+    if (!b) {
+      b = isCardio
+        ? { id: uid(), type: 'cardio', category: 'cardio', name: it.name, minutes: it.minutes || 30 }
+        : { id: uid(), type: 'exercise', category: it.category || inferCategory(it.name), name: it.name,
+            weight: it.weight || null, sets: it.sets || 3, reps: it.reps || 10 };
+      bench.push(b);
+    }
+    setZone(b, 'in');
+  });
+  saveBench(bench);
+}
+
 function repeatWorkout() {
   var w = load().find(function(x) { return x.id === viewingId; });
   if (!w) return;
-  var bench = loadBench();
-  bench.forEach(function(item) { item.zone = 'bench'; });
-
-  (w.exercises || []).forEach(function(e) {
-    var match = bench.find(function(b) {
-      return b.type === 'exercise' && b.name.toLowerCase() === e.name.toLowerCase();
-    });
-    if (!match) {
-      match = { id: uid(), type: 'exercise', name: e.name, weight: e.weight || null, sets: e.sets, reps: e.reps, zone: 'in' };
-      bench.push(match);
-    } else {
-      match.zone = 'in';
-      if (e.weight) match.weight = e.weight;
-      match.sets = e.sets;
-      match.reps = e.reps;
-    }
-  });
-  (w.cardio || []).forEach(function(c) {
-    var match = bench.find(function(b) {
-      return b.type === 'cardio' && b.name.toLowerCase() === c.type.toLowerCase();
-    });
-    if (!match) {
-      match = { id: uid(), type: 'cardio', name: c.type, minutes: c.minutes, zone: 'in' };
-      bench.push(match);
-    } else {
-      match.zone = 'in';
-      match.minutes = c.minutes;
-    }
-  });
-  saveBench(bench);
+  loadIntoPlan(workoutToItems(w));
+  lastLoadedRoutineId = null;
   openStaging();
   showToast('Loaded into staging');
+}
+
+function itemKey(type, name) { return (type === 'cardio' ? 'c:' : 'e:') + String(name).toLowerCase(); }
+
+function planMatches(r, inItems) {
+  if (!inItems.length || r.items.length !== inItems.length) return false;
+  var have = {};
+  inItems.forEach(function(b) { have[itemKey(b.type, b.name)] = true; });
+  return r.items.every(function(it) { return have[itemKey(it.type, it.name)]; });
+}
+
+function renderRoutineList(inItems) {
+  var routines = loadRoutines();
+  document.getElementById('routine-actions').innerHTML = routines.length
+    ? '<button class="label-link" onclick="openRoutineManager()">Edit</button>' : '';
+  var el = document.getElementById('routine-list');
+  if (!routines.length) {
+    el.innerHTML = '<div class="no-items">None yet · put exercises In, then “Save as routine”</div>';
+    return;
+  }
+  el.innerHTML = '<div class="routine-chips">' + routines.map(function(r) {
+    var n = r.items.length;
+    return '<button class="routine-chip' + (planMatches(r, inItems) ? ' active' : '') + '" onclick="loadRoutine(\'' + r.id + '\')">' +
+      '<span class="r-name">' + esc(r.name) + '</span>' +
+      '<span class="r-meta">' + n + ' item' + (n !== 1 ? 's' : '') + '</span>' +
+    '</button>';
+  }).join('') + '</div>';
+}
+
+function loadRoutine(id) {
+  var r = loadRoutines().find(function(x) { return x.id === id; });
+  if (!r) return;
+  loadIntoPlan(r.items);
+  lastLoadedRoutineId = r.id;
+  renderStaging();
+  showToast('Loaded ' + r.name);
+}
+
+function saveInAsRoutine() {
+  var inItems = inItemsOf(loadBench());
+  if (!inItems.length) return;
+  // After loading and tweaking a routine, suggest its name so saving updates it.
+  var last = loadRoutines().find(function(r) { return r.id === lastLoadedRoutineId; });
+  openRoutineNameSheet(inItems.map(benchToItem), null, last ? last.name : '');
+}
+
+function saveWorkoutAsRoutine() {
+  var w = load().find(function(x) { return x.id === viewingId; });
+  if (!w) return;
+  var generic = /^(Morning|Afternoon|Evening) Workout$/.test(w.name || '');
+  openRoutineNameSheet(workoutToItems(w), null, generic ? '' : w.name);
+}
+
+function openRenameRoutine(id) {
+  var r = loadRoutines().find(function(x) { return x.id === id; });
+  if (r) openRoutineNameSheet(r.items, id, r.name);
+}
+
+function openRoutineNameSheet(items, renameId, name) {
+  routineItems = items;
+  renamingRoutineId = renameId;
+  var n = items.length;
+  document.getElementById('routine-sheet').innerHTML =
+    '<div class="edit-sheet-title">' + (renameId ? 'Rename routine' : 'Save as routine') + '</div>' +
+    '<label class="field" style="margin-bottom:10px">Name' +
+      '<input type="text" id="routine-name" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="e.g. Leg Day" value="' + esc(name) + '" oninput="updateRoutineSaveBtn()" />' +
+    '</label>' +
+    '<div class="sheet-note">' + n + ' item' + (n !== 1 ? 's' : '') + ': ' +
+      esc(items.map(function(i) { return i.name; }).join(', ')) + '</div>' +
+    '<div class="sheet-note" id="routine-replace-note" style="color:var(--accent);margin-top:6px"></div>' +
+    '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<button class="btn btn-ghost" style="flex:1" onclick="cancelRoutineName()">Cancel</button>' +
+      '<button class="btn btn-accent" style="flex:2" id="routine-save-btn" onclick="submitRoutineName()">Save ✓</button>' +
+    '</div>';
+  document.getElementById('routine-overlay').classList.add('show');
+  updateRoutineSaveBtn();
+}
+
+function routineByName(name) {
+  var key = name.trim().toLowerCase();
+  return loadRoutines().find(function(r) { return r.name.toLowerCase() === key; });
+}
+
+// Saving under an existing name replaces that routine; that's how you edit one.
+function updateRoutineSaveBtn() {
+  var name = document.getElementById('routine-name').value;
+  var same = !renamingRoutineId && name.trim() && routineByName(name);
+  document.getElementById('routine-save-btn').textContent = same ? 'Replace ✓' : 'Save ✓';
+  document.getElementById('routine-replace-note').textContent = same ? 'Replaces your saved “' + same.name + '”' : '';
+}
+
+function submitRoutineName() {
+  var name = document.getElementById('routine-name').value.trim();
+  if (!name) { showToast('Enter a name'); return; }
+  var routines = loadRoutines();
+  var same = routines.find(function(r) { return r.name.toLowerCase() === name.toLowerCase(); });
+  if (renamingRoutineId) {
+    if (same && same.id !== renamingRoutineId) { showToast('That name is taken'); return; }
+    routines.find(function(r) { return r.id === renamingRoutineId; }).name = name;
+    saveRoutines(routines);
+    openRoutineManager();
+    refreshStagingIfOpen();
+    return;
+  }
+  var saved = same || { id: uid() };
+  saved.name = name;
+  saved.items = routineItems;
+  if (!same) routines.push(saved);
+  saveRoutines(routines);
+  lastLoadedRoutineId = saved.id;
+  closeRoutineSheet();
+  showToast(same ? 'Updated ' + name : 'Saved ' + name);
+}
+
+function cancelRoutineName() {
+  if (renamingRoutineId) openRoutineManager();
+  else closeRoutineSheet();
+}
+
+function openRoutineManager() {
+  armedRoutineId = null;
+  renamingRoutineId = null;
+  renderRoutineManager();
+  document.getElementById('routine-overlay').classList.add('show');
+}
+
+function renderRoutineManager() {
+  var routines = loadRoutines();
+  document.getElementById('routine-sheet').innerHTML =
+    '<div class="edit-sheet-title">Routines</div>' +
+    (routines.length ? '<div>' + routines.map(function(r) {
+      return '<div class="rm-row">' +
+        '<div class="rm-body"><div class="rm-name">' + esc(r.name) + '</div>' +
+          '<div class="rm-items">' + esc(r.items.map(function(i) { return i.name; }).join(', ')) + '</div></div>' +
+        '<button class="btn btn-icon" onclick="openRenameRoutine(\'' + r.id + '\')">✎</button>' +
+        (r.id === armedRoutineId
+          ? '<button class="btn btn-danger" style="padding:9px 14px" onclick="deleteRoutine(\'' + r.id + '\')">Delete</button>'
+          : '<button class="btn btn-icon red" onclick="armDeleteRoutine(\'' + r.id + '\')">🗑</button>') +
+      '</div>';
+    }).join('') + '</div>' : '<div class="no-items">No routines left</div>') +
+    '<div class="sheet-note" style="margin-top:12px">To change what\'s in a routine, tap it to load, adjust what\'s In, then Save as routine with the same name.</div>' +
+    '<button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="closeRoutineSheet()">Done</button>';
+}
+
+function armDeleteRoutine(id) {
+  armedRoutineId = id;
+  renderRoutineManager();
+}
+
+function deleteRoutine(id) {
+  saveRoutines(loadRoutines().filter(function(r) { return r.id !== id; }));
+  if (lastLoadedRoutineId === id) lastLoadedRoutineId = null;
+  armedRoutineId = null;
+  renderRoutineManager();
+  refreshStagingIfOpen();
+  showToast('Routine deleted');
+}
+
+function closeRoutineSheet() {
+  document.getElementById('routine-overlay').classList.remove('show');
+  refreshStagingIfOpen();
+}
+
+function refreshStagingIfOpen() {
+  if (document.getElementById('view-staging').classList.contains('active')) renderStaging();
 }
 
 // ─────────────────────────────────────────
@@ -1471,8 +2101,10 @@ function confirmDelete() {
 }
 
 function deleteWorkout() {
+  var gone = load().find(function(w) { return w.id === viewingId; });
   workouts = load().filter(function(w) { return w.id !== viewingId; });
   save(workouts);
+  if (gone) refreshBenchFromHistory(workoutNames(gone));
   closeModal();
   showToast('Workout deleted');
   showTab('home');
@@ -1546,7 +2178,7 @@ function renderProgress() {
     var meta = ex.maxWeight
       ? 'Best: ' + ex.maxWeight + ' lbs · ' + ex.sessions.length + ' session' + (ex.sessions.length > 1 ? 's' : '')
       : ex.sessions.length + ' session' + (ex.sessions.length > 1 ? 's' : '');
-    return '<div class="ex-pick-row" onclick="openGraph(\'' + esc(ex.name) + '\')">' +
+    return '<div class="ex-pick-row" data-name="' + esc(ex.name) + '" onclick="openGraph(this.dataset.name)">' +
       '<div><div class="ex-pick-name">' + esc(ex.name) + '</div>' +
       '<div class="ex-pick-meta">' + meta + '</div></div>' +
       '<div class="ex-pick-arrow">›</div></div>';
@@ -1740,6 +2372,17 @@ var DISMISS_KEY = 'gymlog_banner_dismissed';
 var BACKUP_INTERVAL = 7 * 24 * 60 * 60 * 1000;
 var SNOOZE_DURATION = 24 * 60 * 60 * 1000;
 
+var CLOUD_STUCK_MS = 3 * 24 * 60 * 60 * 1000;
+var bannerAction = 'export';
+
+function setBackupBanner(title, sub, button, action) {
+  document.getElementById('banner-title').textContent = title;
+  document.getElementById('banner-sub').textContent = sub;
+  document.getElementById('banner-btn').textContent = button;
+  bannerAction = action;
+  document.getElementById('backup-banner').classList.add('show');
+}
+
 function checkBackupReminder() {
   workouts = load();
   var banner = document.getElementById('backup-banner');
@@ -1748,12 +2391,26 @@ function checkBackupReminder() {
   var dismissedUntil = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
   var now = Date.now();
   if (now < dismissedUntil) { banner.classList.remove('show'); return; }
+  if (loadCloud()) {
+    // Cloud backup covers this; only speak up when it's paused or stuck for days.
+    var st = cloudState();
+    var stuck = cloudPending(st) && now - (st.lastOk || 0) > CLOUD_STUCK_MS;
+    if (st.paused || stuck) {
+      setBackupBanner('Cloud backup needs a look',
+        st.paused ? 'Paused: this phone has far fewer workouts than your backup.'
+                  : 'Last cloud backup was ' + timeAgo(st.lastOk) + '.',
+        'Check', 'cloud');
+    } else {
+      banner.classList.remove('show');
+    }
+    return;
+  }
   if (now - lastBackup > BACKUP_INTERVAL) {
     var daysSince = Math.floor((now - lastBackup) / (24 * 60 * 60 * 1000));
-    document.getElementById('banner-sub').textContent = lastBackup === 0
+    setBackupBanner('Weekly backup due', lastBackup === 0
       ? "You've never exported a backup. Tap to save one."
-      : 'Last backup was ' + daysSince + ' day' + (daysSince !== 1 ? 's' : '') + ' ago.';
-    banner.classList.add('show');
+      : 'Last backup was ' + daysSince + ' day' + (daysSince !== 1 ? 's' : '') + ' ago.',
+      'Back up now', 'export');
   } else {
     banner.classList.remove('show');
   }
@@ -1764,24 +2421,29 @@ function dismissBanner() {
   document.getElementById('backup-banner').classList.remove('show');
 }
 
-function exportBackupFromBanner() {
-  exportBackup();
+function onBackupBanner() {
   document.getElementById('backup-banner').classList.remove('show');
+  if (bannerAction === 'cloud') { showTab('settings'); openCloudSheet(); }
+  else exportBackup();
 }
 
 // ─────────────────────────────────────────
 // SETTINGS
 // ─────────────────────────────────────────
-function exportBackup() {
-  workouts = load();
-  var bench = loadBench();
-  if (!workouts.length) { showToast('No workouts to export'); return; }
-  var data = {
-    version: 3,
+// Everything worth keeping; the same shape for a file export and a cloud backup.
+function buildBackup() {
+  return {
+    version: 4,
     exported: new Date().toISOString(),
-    workouts: workouts,
-    bench: bench
+    workouts: load(),
+    bench: loadBench(),
+    routines: loadRoutines()
   };
+}
+
+function exportBackup() {
+  var data = buildBackup();
+  if (!data.workouts.length) { showToast('No workouts to export'); return; }
   var json = JSON.stringify(data, null, 2);
   var blob = new Blob([json], { type: 'application/json' });
   var url = URL.createObjectURL(blob);
@@ -1796,38 +2458,65 @@ function exportBackup() {
   showToast('Backup exported ✓');
 }
 
+// Merges a backup into this device without dropping anything local. Entries
+// already here are replaced by the backup's version (so a corrected file fixes
+// them) unless keepLocal is set, in which case only missing ones are added.
+// Bench numbers are then rebuilt from history, because the backup may be
+// older than workouts logged here since. Returns { added, updated }.
+function mergeBackup(data, keepLocal) {
+  var incoming = data.workouts || data;
+  if (!Array.isArray(incoming)) throw new Error('Invalid');
+  var merged = load();
+  var added = 0, updated = 0;
+  incoming.forEach(function(w) {
+    var i = merged.findIndex(function(x) { return x.id === w.id; });
+    if (i === -1) { merged.push(w); added++; }
+    else if (!keepLocal && JSON.stringify(merged[i]) !== JSON.stringify(w)) { merged[i] = w; updated++; }
+  });
+  save(merged);
+  workouts = merged;
+
+  if (Array.isArray(data.bench)) {
+    var bench = loadBench();
+    data.bench.forEach(function(item) {
+      var local = bench.find(function(b) { return b.id === item.id; }) ||
+        findBenchItem(bench, item.name, item.type === 'cardio');
+      if (local && keepLocal) return;
+      var copy = Object.assign({}, item);
+      delete copy.zone;
+      delete copy.inAt;
+      if (local) Object.assign(local, copy, { id: local.id });
+      else bench.push(Object.assign(copy, { zone: 'bench' }));
+    });
+    saveBench(bench);
+  }
+
+  if (Array.isArray(data.routines)) {
+    var routines = loadRoutines();
+    data.routines.forEach(function(r) {
+      var i = routines.findIndex(function(x) {
+        return x.id === r.id || x.name.toLowerCase() === r.name.toLowerCase();
+      });
+      if (i === -1) routines.push(r);
+      else if (!keepLocal) routines[i] = r;
+    });
+    saveRoutines(routines);
+  }
+
+  refreshBenchFromHistory();
+  return { added: added, updated: updated };
+}
+
 function importBackup(event) {
   var file = event.target.files[0];
   if (!file) return;
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
-      var data = JSON.parse(e.target.result);
-      var incoming = data.workouts || data;
-      if (!Array.isArray(incoming)) throw new Error('Invalid');
-      var existing = load();
-      var ids = {};
-      existing.forEach(function(w) { ids[w.id] = true; });
-      var merged = existing.slice();
-      var added = 0;
-      incoming.forEach(function(w) {
-        if (!ids[w.id]) { merged.push(w); added++; }
-      });
-      save(merged);
-      workouts = merged;
-
-      // Import bench
-      if (data.bench && Array.isArray(data.bench)) {
-        var eb = loadBench();
-        var benchIds = {};
-        eb.forEach(function(x) { benchIds[x.id] = true; });
-        data.bench.forEach(function(item) {
-          if (!benchIds[item.id]) eb.push(item);
-        });
-        saveBench(eb);
-      }
-
-      showToast('Imported ' + added + ' workout' + (added !== 1 ? 's' : '') + ' ✓');
+      var r = mergeBackup(JSON.parse(e.target.result), false);
+      showToast(r.added || r.updated
+        ? 'Imported: ' + r.added + ' new, ' + r.updated + ' updated ✓'
+        : 'Already up to date ✓');
       renderHome();
     } catch(err) {
       showToast('Import failed — invalid file');
@@ -1839,7 +2528,8 @@ function importBackup(event) {
 
 function confirmClearAll() {
   openModal('Clear all data?',
-    'Permanently deletes all workouts and your bench. Export a backup first.',
+    'Permanently deletes all workouts, your bench, and your routines on this phone. ' +
+    (loadCloud() ? 'Your cloud backup is kept.' : 'Export a backup first.'),
     [
       { label: 'Delete Everything', cls: 'btn-danger', fn: 'clearAll' },
       { label: 'Cancel', cls: 'btn-ghost', fn: 'closeModal' }
@@ -1849,10 +2539,335 @@ function confirmClearAll() {
 function clearAll() {
   localStorage.removeItem(KEY);
   localStorage.removeItem(BENCH_KEY);
+  localStorage.removeItem(ROUTINES_KEY);
+  localStorage.removeItem(DRAFT_KEY);
   workouts = [];
   closeModal();
   showToast('All data cleared');
   renderHome();
+}
+
+// ─────────────────────────────────────────
+// CLOUD BACKUP
+// ─────────────────────────────────────────
+// Talks to your own Cloudflare Worker (cloudflare-worker.js in this repo).
+// Every data change bumps `rev`; a few seconds later the whole backup is PUT
+// there. A failure leaves it pending, and it retries on the next change, when
+// the app is backgrounded or reopened, or when the phone is back online.
+var CLOUD_KEY = 'gymlog_cloud';              // { url, token }
+var CLOUD_STATE_KEY = 'gymlog_cloud_state';  // { rev, pushedRev, lastOk, lastCount, error, errorMsg, paused }
+var CLOUD_DELAY = 3000;
+var cloudTimer = null;
+var cloudBusy = false;
+var cloudSheetMode = 'status';
+var cloudRestoreDay = null;
+
+function loadCloud() {
+  try { return JSON.parse(localStorage.getItem(CLOUD_KEY)); }
+  catch(e) { return null; }
+}
+
+function cloudState() {
+  try { return JSON.parse(localStorage.getItem(CLOUD_STATE_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+
+function setCloudState(patch) {
+  localStorage.setItem(CLOUD_STATE_KEY, JSON.stringify(Object.assign(cloudState(), patch)));
+}
+
+function cloudPending(st) { return (st.rev || 0) > (st.pushedRev || 0); }
+
+function markDirty() {
+  if (!loadCloud()) return;
+  setCloudState({ rev: (cloudState().rev || 0) + 1 });
+  scheduleCloudPush(CLOUD_DELAY);
+}
+
+function scheduleCloudPush(delay) {
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(function() { cloudPush(false); }, delay);
+}
+
+function cloudError(kind, message) {
+  var e = new Error(message);
+  e.kind = kind;
+  return e;
+}
+
+// Adds the token and turns the ways a request can fail into readable errors.
+function cloudRequest(method, path, body) {
+  var cfg = loadCloud();
+  var opts = { method: method, cache: 'no-store', headers: { Authorization: 'Bearer ' + cfg.token } };
+  if (body !== undefined) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = body;
+  }
+  return fetch(cfg.url + path, opts).then(function(res) {
+    if (res.headers.get('X-GymLog') !== '1') throw cloudError('url', "That address isn't your GymLog Worker.");
+    if (res.status === 401) throw cloudError('auth', "The token doesn't match the TOKEN secret in Cloudflare.");
+    return res;
+  }, function() {
+    throw cloudError('offline', "Couldn't reach your Worker.");
+  });
+}
+
+// Rejects with the Worker's own error message when it sent one.
+function cloudFail(res) {
+  return res.json().catch(function() { return null; }).then(function(body) {
+    throw cloudError('server', (body && body.error) || 'Worker error (' + res.status + ')');
+  });
+}
+
+function cloudPush(force) {
+  clearTimeout(cloudTimer);
+  if (!loadCloud() || cloudBusy) return Promise.resolve();
+  var st = cloudState();
+  var rev = st.rev || 0;
+  var data = buildBackup();
+  // A sudden big drop (wiped storage, Clear All) must not overwrite a good cloud copy.
+  if (!force && st.lastCount >= 5 && data.workouts.length < st.lastCount / 2) {
+    setCloudState({ paused: true });
+    renderCloudStatus();
+    return Promise.resolve();
+  }
+  cloudBusy = true;
+  var day = toLocalDateStr(new Date().toISOString());
+  return cloudRequest('PUT', '/backup?day=' + day, JSON.stringify(data))
+    .then(function(res) {
+      if (!res.ok) return cloudFail(res);
+      setCloudState({ pushedRev: rev, lastOk: Date.now(), lastCount: data.workouts.length,
+                      error: null, errorMsg: null, paused: false });
+    })
+    .catch(function(err) {
+      setCloudState({ error: err.kind || 'server', errorMsg: err.message });
+    })
+    .then(function() {
+      cloudBusy = false;
+      renderCloudStatus();
+      // Changes made while this upload was in flight go out next.
+      var now = cloudState();
+      if (!now.error && cloudPending(now)) scheduleCloudPush(CLOUD_DELAY);
+    });
+}
+
+function timeAgo(ms) {
+  if (!ms) return 'never';
+  var mins = Math.round((Date.now() - ms) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' min ago';
+  var hrs = Math.round(mins / 60);
+  if (hrs < 24) return hrs + ' hr ago';
+  var days = Math.round(hrs / 24);
+  return days + ' day' + (days !== 1 ? 's' : '') + ' ago';
+}
+
+// inSheet drops the "tap to…" hint, which only makes sense on the Settings row.
+function cloudStatusText(inSheet) {
+  if (!loadCloud()) return 'Off · copies your log to your Cloudflare account';
+  var st = cloudState();
+  if (st.paused) return inSheet ? 'Paused' : 'Paused · tap to review';
+  if (st.error === 'auth') return inSheet ? 'Token rejected' : 'Token rejected · tap to fix';
+  if (st.error && cloudPending(st)) return 'Waiting to back up · last ' + timeAgo(st.lastOk);
+  if (cloudPending(st)) return 'Backing up…';
+  return 'Backed up ' + timeAgo(st.lastOk) + ' ✓';
+}
+
+function renderCloudStatus() {
+  var st = cloudState();
+  var el = document.getElementById('cloud-status');
+  el.textContent = cloudStatusText();
+  el.classList.toggle('warn', !!loadCloud() && !!(st.paused || st.error === 'auth'));
+  var sheetOpen = document.getElementById('cloud-overlay').classList.contains('show');
+  if (sheetOpen && cloudSheetMode === 'status' && loadCloud()) renderCloudSheet('status');
+  checkBackupReminder();
+}
+
+function openCloudSheet() {
+  renderCloudSheet(loadCloud() ? 'status' : 'setup');
+  document.getElementById('cloud-overlay').classList.add('show');
+}
+
+function closeCloudSheet() {
+  document.getElementById('cloud-overlay').classList.remove('show');
+}
+
+function renderCloudSheet(mode) {
+  cloudSheetMode = mode;
+  var cfg = loadCloud();
+  var el = document.getElementById('cloud-sheet');
+  if (mode === 'setup' || !cfg) {
+    cloudSheetMode = 'setup';
+    el.innerHTML =
+      '<div class="edit-sheet-title">Cloud Backup</div>' +
+      '<div class="sheet-note" style="margin-bottom:14px">Backs up to your own Cloudflare Worker a few seconds after every change. The setup steps are at the top of cloudflare-worker.js.</div>' +
+      '<label class="field" style="margin-bottom:8px">Worker URL' +
+        '<input type="url" id="cloud-url" value="' + esc(cfg ? cfg.url : '') + '" placeholder="https://gymlog-backup.you.workers.dev" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
+      '</label>' +
+      '<label class="field">Token' +
+        '<input type="password" id="cloud-token" placeholder="The TOKEN secret from Cloudflare" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
+      '</label>' +
+      '<div class="sheet-note" id="cloud-msg" style="margin-top:10px;color:var(--red)"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+        '<button class="btn btn-ghost" style="flex:1" onclick="' + (cfg ? 'renderCloudSheet(\'status\')' : 'closeCloudSheet()') + '">Cancel</button>' +
+        '<button class="btn btn-accent" style="flex:2" id="cloud-connect-btn" onclick="connectCloud()">Connect</button>' +
+      '</div>';
+    return;
+  }
+  var st = cloudState();
+  var here = load().length;
+  el.innerHTML =
+    '<div class="edit-sheet-title">Cloud Backup</div>' +
+    '<div class="cloud-status">' + esc(cloudStatusText(true)) + '</div>' +
+    '<div class="sheet-note" style="word-break:break-all;margin-top:4px">' + esc(cfg.url) + '</div>' +
+    (st.paused
+      ? '<div class="sheet-note" style="margin-top:10px">Automatic backups stopped: this phone has ' + here +
+        ' workout' + (here !== 1 ? 's' : '') + ', but your last backup had ' + st.lastCount +
+        '. Restore to get them back, or back up anyway if you meant to remove them.</div>'
+      : '') +
+    (st.error && st.errorMsg ? '<div class="sheet-note" style="margin-top:10px;color:var(--red)">' + esc(st.errorMsg) + '</div>' : '') +
+    '<div class="modal-actions" style="margin-top:16px">' +
+      '<button class="btn btn-accent" id="cloud-now-btn" onclick="cloudBackupNow()">' + (st.paused ? 'Back Up Anyway' : 'Back Up Now') + '</button>' +
+      '<button class="btn btn-ghost" onclick="openCloudRestore()">Restore from Cloud…</button>' +
+      '<button class="btn btn-ghost" onclick="closeCloudSheet()">Done</button>' +
+    '</div>' +
+    '<button class="sheet-link" onclick="renderCloudSheet(\'setup\')">Change URL or token</button>' +
+    '<button class="sheet-link red" onclick="confirmDisconnectCloud()">Turn off cloud backup</button>';
+}
+
+function setCloudMsg(msg) {
+  var el = document.getElementById('cloud-msg');
+  if (el) el.textContent = msg;
+}
+
+function connectCloud() {
+  var url = document.getElementById('cloud-url').value.trim().replace(/\/+$/, '');
+  var token = document.getElementById('cloud-token').value.trim();
+  if (!/^https:\/\/[^\s\/]+\.[^\s\/]+/i.test(url)) { setCloudMsg('Enter your Worker URL, starting with https://'); return; }
+  if (token.length < 16) { setCloudMsg('Paste the TOKEN secret you set in Cloudflare.'); return; }
+  var prevConfig = localStorage.getItem(CLOUD_KEY);
+  var prevState = localStorage.getItem(CLOUD_STATE_KEY);
+  localStorage.setItem(CLOUD_KEY, JSON.stringify({ url: url, token: token }));
+  var btn = document.getElementById('cloud-connect-btn');
+  btn.textContent = 'Connecting…';
+  btn.disabled = true;
+  var pulled = 0;
+  cloudRequest('GET', '/backup')
+    .then(function(res) {
+      if (res.status === 404) return null;   // the Worker works; nothing stored yet
+      return res.ok ? res.json() : cloudFail(res);
+    })
+    .then(function(remote) {
+      // A new phone gets its history back; nothing already here is overwritten.
+      if (remote) pulled = mergeBackup(remote, true).added;
+      localStorage.setItem(CLOUD_STATE_KEY, JSON.stringify({ rev: 1, pushedRev: 0 }));
+      return cloudPush(true);
+    })
+    .then(function() {
+      var st = cloudState();
+      if (st.error) throw cloudError(st.error, st.errorMsg);
+      renderCloudSheet('status');
+      renderCloudStatus();
+      showToast(pulled ? 'Connected · restored ' + pulled + ' workout' + (pulled !== 1 ? 's' : '') + ' ✓' : 'Cloud backup on ✓');
+    })
+    .catch(function(err) {
+      if (prevConfig) localStorage.setItem(CLOUD_KEY, prevConfig); else localStorage.removeItem(CLOUD_KEY);
+      if (prevState) localStorage.setItem(CLOUD_STATE_KEY, prevState); else localStorage.removeItem(CLOUD_STATE_KEY);
+      var msg = err.message;
+      if (err.kind === 'offline') {
+        msg += ' Check the URL and your connection. If you set ALLOWED_ORIGIN in Cloudflare, it must be ' + location.origin + '.';
+      }
+      setCloudMsg(msg);
+      btn.textContent = 'Connect';
+      btn.disabled = false;
+      renderCloudStatus();
+    });
+}
+
+function cloudBackupNow() {
+  var btn = document.getElementById('cloud-now-btn');
+  btn.textContent = 'Backing up…';
+  btn.disabled = true;
+  cloudPush(true).then(function() {
+    renderCloudSheet('status');
+    showToast(cloudState().error ? 'Backup failed' : 'Backed up ✓');
+  });
+}
+
+function fmtDay(day) {
+  var p = day.split('-');
+  return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+  });
+}
+
+function openCloudRestore() {
+  cloudSheetMode = 'restore';
+  var el = document.getElementById('cloud-sheet');
+  var title = '<div class="edit-sheet-title">Restore from Cloud</div>';
+  var back = '<button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="renderCloudSheet(\'status\')">Back</button>';
+  el.innerHTML = title + '<div class="sheet-note">Loading your backups…</div>';
+  cloudRequest('GET', '/backups')
+    .then(function(res) { return res.ok ? res.json() : cloudFail(res); })
+    .then(function(list) {
+      list = list.filter(function(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s.day); });
+      el.innerHTML = title +
+        '<div class="sheet-note" style="margin-bottom:6px">Pick a day. Missing workouts come back and matching ones take the backup\'s version; nothing on this phone is deleted.</div>' +
+        (list.length ? '<div>' + list.map(function(s) {
+          return '<div class="rm-row" style="cursor:pointer" onclick="confirmCloudRestore(\'' + s.day + '\')">' +
+            '<div class="rm-body"><div class="rm-name">' + fmtDay(s.day) + '</div>' +
+              '<div class="rm-items">' + s.workouts + ' workout' + (s.workouts !== 1 ? 's' : '') +
+                (s.savedAt ? ' · saved ' + fmtTime(s.savedAt) : '') + '</div></div>' +
+            '<div class="settings-arrow">›</div></div>';
+        }).join('') + '</div>' : '<div class="no-items">No backups in the cloud yet</div>') +
+        back;
+    })
+    .catch(function(err) {
+      el.innerHTML = title + '<div class="sheet-note" style="color:var(--red)">' + esc(err.message) + '</div>' + back;
+    });
+}
+
+function confirmCloudRestore(day) {
+  cloudRestoreDay = day;
+  closeCloudSheet();
+  openModal('Restore from ' + fmtDay(day) + '?',
+    "Missing workouts come back and matching ones take the backup's version. Nothing on this phone is deleted.", [
+      { label: 'Restore', cls: 'btn-accent', fn: 'restoreFromCloud' },
+      { label: 'Cancel', cls: 'btn-ghost', fn: 'closeModal' }
+    ]);
+}
+
+function restoreFromCloud() {
+  closeModal();
+  cloudRequest('GET', '/backups/' + cloudRestoreDay)
+    .then(function(res) { return res.ok ? res.json() : cloudFail(res); })
+    .then(function(data) {
+      var r = mergeBackup(data, false);
+      setCloudState({ paused: false });
+      renderCloudStatus();
+      showToast('Restored: ' + r.added + ' new, ' + r.updated + ' updated ✓');
+    })
+    .catch(function(err) {
+      openModal('Restore failed', err.message, [{ label: 'OK', cls: 'btn-ghost', fn: 'closeModal' }]);
+    });
+}
+
+function confirmDisconnectCloud() {
+  closeCloudSheet();
+  openModal('Turn off cloud backup?',
+    "Backups already in Cloudflare stay there. To turn it back on you'll need the URL and token again.", [
+      { label: 'Turn Off', cls: 'btn-danger', fn: 'disconnectCloud' },
+      { label: 'Cancel', cls: 'btn-ghost', fn: 'closeModal' }
+    ]);
+}
+
+function disconnectCloud() {
+  closeModal();
+  clearTimeout(cloudTimer);
+  localStorage.removeItem(CLOUD_KEY);
+  localStorage.removeItem(CLOUD_STATE_KEY);
+  renderCloudStatus();
+  showToast('Cloud backup off');
 }
 
 // ─────────────────────────────────────────
@@ -1901,7 +2916,22 @@ document.addEventListener('click', function(e) {
 // ─────────────────────────────────────────
 // INIT
 // ─────────────────────────────────────────
-renderHome();
+document.getElementById('cardio-types').innerHTML = LIBRARY.cardio.map(function(t) {
+  return '<option value="' + esc(t) + '">';
+}).join('');
+// If the app was reloaded mid-workout (iOS does this in the background), go straight back to it.
+var startupDraft = loadDraft();
+if (startupDraft && startupDraft.open && Date.now() - startupDraft.updatedAt < DRAFT_REOPEN_MS) resumeDraft();
+else renderHome();
+
+// Retry a cloud backup that didn't go out: when the phone is back online, and
+// whenever the app is backgrounded or reopened.
+function retryCloudIfPending() {
+  if (loadCloud() && cloudPending(cloudState())) cloudPush(false);
+}
+window.addEventListener('online', retryCloudIfPending);
+document.addEventListener('visibilitychange', retryCloudIfPending);
+if (loadCloud() && cloudPending(cloudState())) scheduleCloudPush(1500);
 </script>
 
 </body>
